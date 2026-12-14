@@ -1,9 +1,9 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
   "name": "im.inkloom/mcp",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "title": "Inkloom",
-  "description": "Remote MCP for Inkloom AI image and video generation with OAuth.",
+  "description": "Remote MCP for Inkloom AI image, video and audio generation with OAuth.",
   "websiteUrl": "https://inkloom.im/mcp",
   "repository": {
     "url": "https://github.com/inkloom-im/inkloom-mcp",
@@ -25,7 +25,7 @@
   ],
   "serverInfo": {
     "name": "Inkloom",
-    "version": "1.1.0"
+    "version": "1.2.0"
   },
   "authentication": {
     "required": true,
@@ -38,11 +38,11 @@
     },
     {
       "name": "inkloom_quote_generation",
-      "description": "Price a generation request without creating it or spending credits. Returns the exact credit price and the user's balance."
+      "description": "Price a generation request without creating it or spending credits. productId and mediaMode are optional; Inkloom picks a recommended model and defaults. Returns the exact credit price and the user's balance."
     },
     {
       "name": "inkloom_create_generation",
-      "description": "Start an image or video generation that spends the user's credits. Quote first and pass the accepted price as maxCredits. Returns immediately with a generation ID; poll inkloom_get_generation until it completes or fails."
+      "description": "Start an image, video or audio generation that spends the user's credits. Quote first and pass the accepted price as maxCredits; productId and mediaMode may be omitted. Returns immediately with a generation ID; poll inkloom_get_generation until it completes or fails."
     },
     {
       "name": "inkloom_list_generations",
@@ -51,6 +51,18 @@
     {
       "name": "inkloom_get_generation",
       "description": "Get one generation task owned by the authenticated Inkloom user, including output URLs once completed."
+    },
+    {
+      "name": "inkloom_create_reference_upload",
+      "description": "Host a reference image, video or audio file on Inkloom so it can be used in a generation. Returns a one-time PUT URL; upload the bytes, then call inkloom_complete_reference_upload. If the file was reused, use the returned reference directly."
+    },
+    {
+      "name": "inkloom_complete_reference_upload",
+      "description": "Confirm a reference upload after the PUT finished. Returns the hosted https URL and mediaType to pass in references to inkloom_quote_generation or inkloom_create_generation."
+    },
+    {
+      "name": "inkloom_list_reference_uploads",
+      "description": "List reference images, videos and audio the user already uploaded to Inkloom, newest first."
     }
   ],
   "resources": [],
